@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حجز مواعيد مناقشة المشاريع النهائية</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>مناقشة المشاريع النهائية</h1>
+    <p>احجز موعد مناقشة مشروعك مع محاضر المساق</p>
+  </header>
+
+  <main>
+    <nav aria-label="مراحل الحجز">
+      <ol id="stepper" class="stepper">
+        <li>1. المساق</li>
+        <li>2. المحاضر</li>
+        <li>3. اليوم</li>
+        <li>4. الموعد</li>
+      </ol>
+    </nav>
+
+    <section class="panel">
+      <h2 id="step-title"></h2>
+      <p id="step-info" class="muted"></p>
+
+      <div id="cards" class="cards"></div>
+
+      <div id="booking" class="booking" hidden>
+        <div>
+          <div id="slots" class="slots"></div>
+          <ul class="legend">
+            <li><span class="dot free"></span> متاح</li>
+            <li><span class="dot booked"></span> محجوز</li>
+            <li><span class="dot break"></span> استراحة</li>
+          </ul>
+        </div>
+
+        <div class="side">
+          <p id="success" class="success" role="status" hidden></p>
+          <p id="hint" class="muted">اختر فترة متاحة ليظهر نموذج بيانات الطالب.</p>
+
+          <form id="booking-form" novalidate hidden>
+            <h3>بيانات الطالب</h3>
+            <p>الموعد المختار: <strong id="chosen-slot" dir="ltr"></strong></p>
+
+            <label for="name">الاسم الكامل</label>
+            <input id="name" type="text" required minlength="3" maxlength="100"
+                   pattern="[\u0621-\u0652a-zA-Z ]+" autocomplete="name">
+            <small class="error" id="name-error"></small>
+
+            <label for="studentId">الرقم الجامعي</label>
+            <input id="studentId" type="text" required minlength="8" maxlength="8"
+                   pattern="[0-9]{8}" inputmode="numeric" dir="ltr">
+            <small class="error" id="studentId-error"></small>
+
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email" required maxlength="100" autocomplete="email" dir="ltr">
+            <small class="error" id="email-error"></small>
+
+            <label for="project">عنوان المشروع</label>
+            <input id="project" type="text" required minlength="5" maxlength="100">
+            <small class="error" id="project-error"></small>
+
+            <p class="error" id="form-error" role="alert"></p>
+            <button type="submit" class="primary">تأكيد الحجز</button>
+          </form>
+        </div>
+      </div>
+
+      <button type="button" id="back" class="back" hidden>→ العودة للمرحلة السابقة</button>
+    </section>
+  </main>
+
+  <footer>عمل الطالب وليد حسام الاغا - جامعة الاقصى</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
